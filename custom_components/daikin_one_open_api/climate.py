@@ -75,8 +75,8 @@ class DaikinOneOpenApiClimate(DaikinOneOpenApiEntity, ClimateEntity):
         supported_features = ClimateEntityFeature(0)
 
         if (
-            self.coordinator.data.fan_circulate is None
-            or self.coordinator.data.fan_circulate_speed is None
+            self.coordinator.data.fan_circulate is not None
+            and self.coordinator.data.fan_circulate_speed is not None
         ):
             supported_features |= ClimateEntityFeature.FAN_MODE
 
