@@ -100,11 +100,28 @@ class DaikinOneOpenApiClimate(DaikinOneOpenApiEntity, ClimateEntity):
     @property
     def max_temp(self) -> float | None:
         """Get max temperature."""
+        if self.coordinator.data.mode in (
+            ThermostatMode.HEAT,
+            ThermostatMode.EMERGENCY_HEAT,
+        ):
+            # If heating, we need to pad by the setpoint delta.
+            return (
+                self.coordinator.data.setpoint_maximum
+                - self.coordinator.data.setpoint_delta
+            )
+
         return self.coordinator.data.setpoint_maximum
 
     @property
     def min_temp(self) -> float | None:
         """Get min temperature."""
+        if self.coordinator.data.mode == ThermostatMode.COOL:
+            # If cooling, we need to pad by the setpoint delta.
+            return (
+                self.coordinator.data.setpoint_minimum
+                + self.coordinator.data.setpoint_delta
+            )
+
         return self.coordinator.data.setpoint_minimum
 
     @property
